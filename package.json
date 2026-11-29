@@ -1,6 +1,6 @@
 {
   "name": "quartz-tabsdown",
-  "version": "0.7.0",
+  "version": "0.6.0",
   "description": "Tabbed Markdown blocks for Quartz, matching the Obsidian Tabsdown plugin syntax.",
   "type": "module",
   "license": "MIT",
@@ -88,14 +88,14 @@
     "typescript": "^5.9.3",
     "unified": "^11.0.5",
     "vfile": "^6.0.3",
-    "vitest": "^2.1.9",
+    "vitest": "^5.0.5",
     "yaml": "^2.9.0"
   },
   "quartz": {
     "name": "tabsdown",
     "displayName": "Tabsdown",
     "category": "transformer",
-    "version": "0.7.0",
+    "version": "0.6.0",
     "quartzVersion": ">=5.0.0",
     "requiresInstall": true,
     "dependencies": [],
