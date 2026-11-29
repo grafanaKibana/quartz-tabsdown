@@ -60,5 +60,5 @@ Partial position objects retain the default for every omitted key.
 - Primary accents selected Separator text and the selected Rail segment. Secondary stays neutral, including in nested blocks.
 - Equal width with Wrap aligns complete rows and expands the final row.
 - `radiusMode: auto` uses a theme-supplied `--radius-s`, falling back to `4px` when the theme does not supply it. `custom` uses `radius`. For compatibility, setting `radius` without `radiusMode` selects Custom, including `radius: 0`; an explicit mode always wins and the radius value remains available.
-- Button uses the resolved radius on each tab row or column's outer corners and the theme baseline on inner corners. Rail uses the resolved radius outside and `max(0px, radius - 0.375rem)` inside, matching its fixed padding. Underline and Separator remain square.
+- Button uses the resolved radius on each tab row or column's outer corners and the theme baseline on inner corners. Rail uses the resolved radius on each tab and `radius + 0.375rem` on the track, so the corners stay concentric around its fixed padding. Underline and Separator remain square.
 - Use Quartz `custom.scss` for one-off CSS. Supported variants should use `options.styles`.
