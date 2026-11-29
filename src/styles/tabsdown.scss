@@ -100,10 +100,7 @@
 }
 
 .tabsdown__tablist {
-  --tabsdown-rail-tab-radius: max(
-    0px,
-    calc(var(--tabsdown-resolved-radius) - var(--tabsdown-tablist-padding))
-  );
+  --tabsdown-rail-tab-radius: var(--tabsdown-resolved-radius);
   position: relative;
   display: flex;
   align-items: stretch;
@@ -627,7 +624,9 @@
   --tabsdown-button-selected-background: var(--tabsdown-rail-selected-background);
   --tabsdown-button-selected-color: var(--tabsdown-tab-selected-color);
   --tabsdown-tablist-background: var(--lightgray);
-  --tabsdown-tablist-radius: var(--tabsdown-resolved-radius);
+  --tabsdown-tablist-radius: calc(
+    var(--tabsdown-resolved-radius) + var(--tabsdown-tablist-padding)
+  );
   --tabsdown-tab-padding-block: 0.125rem;
   --tabsdown-tablist-padding: 0.375rem;
 }
