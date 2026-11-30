@@ -414,7 +414,8 @@
   --tabsdown-tab-selected-border: var(--gray);
   --tabsdown-tab-selected-color: var(--dark);
   --tabsdown-tab-underline-color: var(--dark);
-  --tabsdown-rail-selected-background: var(--highlight);
+  /* Neutral like Obsidian's hairline gray, so Secondary never reads as accent. */
+  --tabsdown-rail-selected-background: var(--lightgray);
 }
 
 .tabsdown.tabsdown-palette-primary {

@@ -58,7 +58,7 @@ Partial position objects retain the default for every omitted key.
 - `motion.disabled: true` disables motion regardless of speed. `prefers-reduced-motion` also disables it.
 - Separator uses 80%-length dividers between controls on the same row or column. Rail keeps 44 px touch targets on coarse pointers.
 - `size: compact` matches Obsidian Tabsdown Compact: 28 px Rail tabs on a 0.25 rem track, and one-third of `horizontalPadding` on every tab. `default` keeps 36 px Rail tabs on a 0.375 rem track and the full padding.
-- Primary accents selected Separator text and the selected Rail segment. Secondary stays neutral, including in nested blocks.
+- Primary accents selected Separator text and the selected Rail segment. Secondary stays neutral, including in nested blocks: its selected Rail segment fills with `--lightgray`, the same hairline gray Obsidian Tabsdown uses.
 - Equal width with Wrap aligns complete rows and expands the final row.
 - `radiusMode: auto` uses a theme-supplied `--radius-s`, falling back to `4px` when the theme does not supply it. `custom` uses `radius`. For compatibility, setting `radius` without `radiusMode` selects Custom, including `radius: 0`; an explicit mode always wins and the radius value remains available.
 - Button uses the resolved radius on each tab row or column's outer corners and the theme baseline on inner corners. Rail uses the resolved radius on each tab and `radius + 0.375rem` on the track, so the corners stay concentric around its fixed padding. Underline and Separator remain square.
