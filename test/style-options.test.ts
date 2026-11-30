@@ -393,9 +393,21 @@ describe("style settings contract and output helpers", () => {
   test("keeps rail spacing compact and side tabs equal width", () => {
     const styles = readFileSync("src/styles/tabsdown.scss", "utf8");
     const rail = /@mixin rail-personality \{([\s\S]*?)\n\}/.exec(styles)?.[1];
-    expect(rail).toContain("--tabsdown-tab-min-block-size: 36px");
-    expect(rail).toContain("--tabsdown-tab-padding-block: 0.125rem");
-    expect(rail).toContain("--tabsdown-tablist-padding: 0.375rem");
+    expect(rail).toContain(
+      "--tabsdown-tab-min-block-size: var(--tabsdown-rail-tab-min-block-size)",
+    );
+    expect(rail).toContain("--tabsdown-tab-padding-block: var(--tabsdown-rail-tab-padding-block)");
+    expect(rail).toContain("--tabsdown-tablist-padding: var(--tabsdown-rail-track-padding)");
+    const density = (name: string) =>
+      new RegExp(`\\.tabsdown\\.tabsdown-density-${name} \\{([\\s\\S]*?)\\n\\}`).exec(styles)?.[1];
+    expect(density("compact")).toContain("--tabsdown-rail-tab-min-block-size: 28px");
+    expect(density("compact")).toContain("--tabsdown-rail-tab-padding-block: 0.0625rem");
+    expect(density("compact")).toContain("--tabsdown-rail-track-padding: 0.25rem");
+    expect(density("compact")).toContain(
+      "--tabsdown-tab-padding-inline: calc(var(--tabsdown-horizontal-padding) / 3)",
+    );
+    expect(density("default")).toContain("--tabsdown-rail-tab-min-block-size: 36px");
+    expect(density("default")).toContain("--tabsdown-rail-track-padding: 0.375rem");
     expect(rail).toContain(
       "--tabsdown-button-selected-background: var(--tabsdown-rail-selected-background)",
     );
