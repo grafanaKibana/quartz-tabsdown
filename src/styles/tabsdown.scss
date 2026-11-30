@@ -18,6 +18,9 @@
   --tabsdown-density-tab-padding-block: 0.5rem;
   --tabsdown-tab-padding-block: var(--tabsdown-density-tab-padding-block);
   --tabsdown-tab-padding-inline: var(--tabsdown-horizontal-padding);
+  --tabsdown-rail-tab-min-block-size: 36px;
+  --tabsdown-rail-tab-padding-block: 0.125rem;
+  --tabsdown-rail-track-padding: 0.375rem;
   --tabsdown-equal-wrap-basis: min(
     100%,
     max(
@@ -432,14 +435,24 @@
   }
 }
 
+/* Density mirrors Obsidian Tabsdown: Compact also shrinks the Rail and uses a
+   third of the horizontal padding. */
 .tabsdown.tabsdown-density-compact {
   --tabsdown-tab-min-size: 32px;
   --tabsdown-density-tab-padding-block: 0.375rem;
+  --tabsdown-tab-padding-inline: calc(var(--tabsdown-horizontal-padding) / 3);
+  --tabsdown-rail-tab-min-block-size: 28px;
+  --tabsdown-rail-tab-padding-block: 0.0625rem;
+  --tabsdown-rail-track-padding: 0.25rem;
 }
 
 .tabsdown.tabsdown-density-default {
   --tabsdown-tab-min-size: 44px;
   --tabsdown-density-tab-padding-block: 0.5rem;
+  --tabsdown-tab-padding-inline: var(--tabsdown-horizontal-padding);
+  --tabsdown-rail-tab-min-block-size: 36px;
+  --tabsdown-rail-tab-padding-block: 0.125rem;
+  --tabsdown-rail-track-padding: 0.375rem;
 }
 
 /* tabsdown-radius-mode selects theme-derived Auto or configured Custom radius. */
@@ -607,7 +620,7 @@
 }
 
 @mixin rail-personality {
-  --tabsdown-tab-min-block-size: 36px;
+  --tabsdown-tab-min-block-size: var(--tabsdown-rail-tab-min-block-size);
   --tabsdown-separator-width: 0;
   --tabsdown-button-border-color: transparent;
   --tabsdown-button-border-top-width: 0;
@@ -627,8 +640,8 @@
   --tabsdown-tablist-radius: calc(
     var(--tabsdown-resolved-radius) + var(--tabsdown-tablist-padding)
   );
-  --tabsdown-tab-padding-block: 0.125rem;
-  --tabsdown-tablist-padding: 0.375rem;
+  --tabsdown-tab-padding-block: var(--tabsdown-rail-tab-padding-block);
+  --tabsdown-tablist-padding: var(--tabsdown-rail-track-padding);
 }
 
 .tabsdown.tabsdown-personality-default {

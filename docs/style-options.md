@@ -56,7 +56,8 @@ Partial position objects retain the default for every omitted key.
 - A fence's `config: position=top|bottom|left|right, layout=one|multi` marker still controls its position and overflow.
 - A scrolling tab list fades at whichever edge still hides tabs. `--tabsdown-edge-fade-size` sets the fade length (default `2.5rem`) on `.tabsdown__tablist`; `0px` turns the fade off.
 - `motion.disabled: true` disables motion regardless of speed. `prefers-reduced-motion` also disables it.
-- Separator uses 80%-length dividers between controls on the same row or column. Rail keeps 44 px touch targets.
+- Separator uses 80%-length dividers between controls on the same row or column. Rail keeps 44 px touch targets on coarse pointers.
+- `size: compact` matches Obsidian Tabsdown Compact: 28 px Rail tabs on a 0.25 rem track, and one-third of `horizontalPadding` on every tab. `default` keeps 36 px Rail tabs on a 0.375 rem track and the full padding.
 - Primary accents selected Separator text and the selected Rail segment. Secondary stays neutral, including in nested blocks.
 - Equal width with Wrap aligns complete rows and expands the final row.
 - `radiusMode: auto` uses a theme-supplied `--radius-s`, falling back to `4px` when the theme does not supply it. `custom` uses `radius`. For compatibility, setting `radius` without `radiusMode` selects Custom, including `radius: 0`; an explicit mode always wins and the radius value remains available.
