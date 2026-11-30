@@ -412,6 +412,8 @@ describe("style settings contract and output helpers", () => {
       "--tabsdown-button-selected-background: var(--tabsdown-rail-selected-background)",
     );
     expect(rail).toContain("--tabsdown-button-selected-color: var(--tabsdown-tab-selected-color)");
+    const secondary = /@mixin secondary-palette \{([\s\S]*?)\n\}/.exec(styles)?.[1];
+    expect(secondary).toContain("--tabsdown-rail-selected-background: var(--lightgray)");
     expect(styles).toContain("inline-size: 100%");
     expect(styles).toContain("flex: 1 1 0");
   });
